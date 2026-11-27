@@ -17,7 +17,12 @@ jobs:
         run: |
           ../b43-next-build-kit/apply.sh .
           ../bcm53xx-performance-kit/apply.sh .
+          echo "" >feeds.conf.default
+          echo "src-git packages https://git.openwrt.org/feed/packages.git" >>feeds.conf.default
+          echo "src-git luci https://git.openwrt.org/project/luci.git" >>feeds.conf.default
+          cat .config
           ./scripts/feeds update -a
           ./scripts/feeds install -a
           make defconfig && make -j$(nproc)
+          ls -la
           

@@ -16,13 +16,14 @@ jobs:
         working-directory: ./openwrt
         run: |
           ../b43-next-build-kit/apply.sh .
-          ../bcm53xx-performance-kit/apply.sh .
-          echo "" >feeds.conf.default
-          echo "src-git packages https://git.openwrt.org/feed/packages.git" >>feeds.conf.default
-          echo "src-git luci https://git.openwrt.org/project/luci.git" >>feeds.conf.default
-          cat .config
+          ../bcm53xx-performance-kit/apply.sh .          
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+          cat .config
           make defconfig && make -j$(nproc)
           ls -la
+      - uses: actions/upload-artifact@v7
+        with:
+          name: config
+          path: openwrt/.config
           

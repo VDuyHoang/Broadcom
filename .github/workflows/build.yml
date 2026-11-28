@@ -20,10 +20,25 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
           cat .config
-          make defconfig && make -j$(nproc)
+          echo "" > .config
+          echo "CONFIG_TARGET_bcm53xx=y" >>.config
+          echo "CONFIG_TARGET_bcm53xx_generic=y" >>.config
+          echo "CONFIG_TARGET_DEVICE_bcm53xx_generic_DEVICE_netgear_r6400-v1=y" >>.config
+          echo "CONFIG_PACKAGE_kmod-b43-next=m" >>.config
+          echo "CONFIG_B43_NEXT_DFS=y" >>.config
+          echo "CONFIG_PACKAGE_luci=y" >>.config
+          echo "CONFIG_PACKAGE_iperf3=y" >>.config
+          echo "CONFIG_PACKAGE_iw-full=y" >>.config
+          echo "CONFIG_PACKAGE_irqbalance=y" >>.config
+          make defconfig 
+          cat .config
+          make -j$(nproc)
           ls -la
       - uses: actions/upload-artifact@v7
         with:
           name: config
-          path: openwrt/.config
-          
+          path: /Broadcom/openwrt/.config
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bin
+          path: /Broadcom/openwrt/bin
